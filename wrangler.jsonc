@@ -1,0 +1,25 @@
+// Cloudflare settings: build the site, then serve dist/ as static files.
+{
+  "name": "rjmarston-site",
+  "compatibility_date": "2026-10-01",
+  // For now the site runs at its workers.dev address only, while the copy is finished.
+  // At launch, add rjmarston.com and www.rjmarston.com as custom domains by uncommenting this block.
+  // rjmarston.com used to serve the Professional Instruments preview: first check that it no longer
+  // appears under Workers & Pages → professional-instruments → Settings → Domains & Routes.
+  //   "routes": [
+  //     { "pattern": "rjmarston.com", "custom_domain": true },
+  //     { "pattern": "www.rjmarston.com", "custom_domain": true }
+  //   ],
+  // Keep the workers.dev address, and a preview link for every branch.
+  "workers_dev": true,
+  "preview_urls": true,
+  // Settings for branch previews (npx wrangler preview). Empty: previews use the same static site.
+  "previews": {},
+  // Wrangler builds the site before every deploy, so Cloudflare's own build command can stay blank.
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

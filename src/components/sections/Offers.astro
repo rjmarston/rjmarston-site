@@ -1,0 +1,97 @@
+---
+import { offers } from '../../data/home';
+---
+
+<section id="offers" class="offers wrap" aria-labelledby="offers-title">
+  <div class="offers__head">
+    <h2 id="offers-title" class="h2">{offers.title}</h2>
+    <p class="copy">{offers.intro}</p>
+  </div>
+  <div class="offers__grid">
+    {offers.items.map((offer) => (
+      <article class="offer">
+        <h3>{offer.title}</h3>
+        <p class="label offer__terms">{offer.terms}</p>
+        <p class="copy">{offer.body}</p>
+        <ul class="offer__includes">
+          {offer.includes.map((line) => <li>{line}</li>)}
+        </ul>
+        <div class="offer__cta">
+          <a class="btn btn--outline btn--sm" href="#contact">{offer.cta}</a>
+        </div>
+      </article>
+    ))}
+  </div>
+  <p class="label offers__note">{offers.note}</p>
+</section>
+
+<style>
+  .offers {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    /* Services above already ends with a full section of space */
+    padding-top: clamp(16px, 2.25vw + 7.6px, 40px);
+    padding-bottom: var(--section-pad-y);
+  }
+  .offers__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px 64px;
+  }
+  .offers__head .copy { max-width: 500px; }
+  .offers__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .offer {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 40px;
+    background: var(--card);
+    border: var(--rule-strong) solid var(--forest);
+  }
+  .offer h3 {
+    font-size: var(--text-h3-lg);
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .offer__terms { font-size: var(--text-meta); }
+  .offer .copy { max-width: 520px; }
+  .offer__includes { border-top: var(--rule) solid var(--lichen); }
+  .offer__includes li {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: var(--rule) solid var(--lichen);
+    font-size: var(--text-small);
+    line-height: 1.45;
+  }
+  .offer__includes li::before {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin-top: 7px;
+    background: var(--forest);
+  }
+  .offer__cta { margin-top: auto; padding-top: 8px; }
+
+  .offers__note { font-size: var(--text-meta); }
+
+  @media (max-width: 1023px) {
+    .offers__head { flex-direction: column; align-items: start; }
+  }
+  @media (max-width: 899px) {
+    .offers__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 639px) {
+    .offers { gap: 40px; }
+    .offer { padding: 28px 24px; }
+  }
+</style>

@@ -1,0 +1,53 @@
+/* rjmarston.com design tokens
+   Palette shared with the In-House Labs family. Square corners everywhere. */
+
+
+:root {
+  /* Light grounds */
+  --forest: #0A1711;        /* ink, dark sections, primary buttons */
+  --bone: #F3F0E8;          /* page background */
+  --card: #FBFAF6;          /* raised cards (offers) */
+  --sand: #EAE7DD;          /* alternate section band (What I believe) */
+  --lichen: #D6D6CA;        /* 1px rules, grid lines, borders */
+  --moss: #4F5A52;          /* muted labels */
+  --body: #34433A;          /* body copy on light */
+
+  /* Accent: used as a small square, never as a wash */
+  --chartreuse: #DDF45B;
+
+  /* Dark grounds */
+  --on-dark: #D2D9D3;       /* body copy on forest */
+  --on-dark-muted: #B7C2B9; /* labels on forest */
+  --panel: #13241B;         /* raised panels on forest, dark button hover */
+  --line-dark: #24382C;     /* 1px rules on forest */
+
+  /* Type */
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;     /* headings and body */
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;   /* small data labels only */
+  --font-display: "Funnel Display", sans-serif;            /* the rjm mark and the "Robert Marston" lockup name, weight 500 only */
+
+  /* Type scale. Each size is fluid from 375px to 1440px and lands on the
+     canvas value at 1440. Line-height and tracking are set where used. */
+  --text-display: clamp(40px, 26px + 3.2vw, 72px);     /* H1: 600, lh 1.0, -0.035em */
+  --text-h2-xl: clamp(36px, 27.5px + 2.26vw, 60px);    /* contact heading */
+  --text-h2: clamp(32px, 26.4px + 1.5vw, 48px);        /* section heads: 600, lh 1.04, -0.03em */
+  --text-h3-lg: clamp(24px, 21.9px + 0.563vw, 30px);   /* offer titles, pull quote */
+  --text-h3-md: clamp(22px, 20.6px + 0.375vw, 26px);   /* beliefs */
+  --text-h3: clamp(21px, 19.9px + 0.282vw, 24px);      /* service titles */
+  --text-lead: clamp(18px, 17.3px + 0.188vw, 20px);    /* hero intro */
+  --text-lead-sm: clamp(17px, 16.3px + 0.188vw, 19px); /* contact intro */
+  --text-body-lg: 17px;
+  --text-body: 16px;
+  --text-small: 15px;
+  --text-meta: 14px;
+  --text-label: 13px;   /* mono */
+
+  /* Layout */
+  --page-max: 1440px;
+  --gutter: clamp(20px, 8.64vw - 12.4px, 112px);       /* 112px at 1440 */
+  --section-pad-y: clamp(72px, 4.51vw + 55.1px, 120px); /* 120px at 1440 */
+  --split-gap: clamp(48px, 7.78vw, 112px);              /* two-column sections */
+  --radius: 0;              /* no rounded corners anywhere */
+  --rule: 1px;
+  --rule-strong: 1.5px;     /* button borders, table head, offer cards */
+}

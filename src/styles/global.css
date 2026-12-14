@@ -1,0 +1,108 @@
+/* Global styles: base elements and the few classes every section shares.
+   Section-specific styles live in each component under src/components/sections/. */
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--bone);
+  color: var(--forest);
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+::selection { background: var(--forest); color: var(--bone); }
+.on-dark ::selection { background: var(--bone); color: var(--forest); }
+
+/* Focus */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 3px;
+}
+.on-dark a:focus-visible, .on-dark button:focus-visible { outline-color: var(--chartreuse); }
+
+/* Page frame: full-bleed bands, content held to the 1440 canvas with its gutters */
+.wrap {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Headings */
+.h2 {
+  font-size: var(--text-h2);
+  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--forest);
+}
+
+/* Body text */
+.copy {
+  font-size: var(--text-body-lg);
+  line-height: 1.6;
+  color: var(--body);
+}
+
+/* Small mono data labels: table heads, terms, time, footer */
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--moss);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons: square, 1.5px border, hover changes color only */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 24px;
+  border: var(--rule-strong) solid var(--forest);
+  border-radius: var(--radius);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.btn--sm { height: 42px; padding: 0 16px; font-size: var(--text-small); }
+.btn--dark { background: var(--forest); color: var(--bone); }
+.btn--dark:hover { background: var(--panel); border-color: var(--panel); }
+.btn--outline { background: transparent; color: var(--forest); }
+.btn--outline:hover { background: var(--forest); color: var(--bone); }
+/* Chartreuse solid: on dark grounds only */
+.btn--accent { background: var(--chartreuse); color: var(--forest); border-color: var(--chartreuse); }
+.btn--accent:hover { background: var(--bone); border-color: var(--bone); }
+
+/* Text links */
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.link:hover { text-decoration-thickness: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}

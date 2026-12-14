@@ -1,0 +1,59 @@
+---
+import { beliefs } from '../../data/home';
+---
+
+<section id="beliefs" class="beliefs" aria-labelledby="beliefs-title">
+  <div class="beliefs__inner wrap">
+    <div class="beliefs__head">
+      <h2 id="beliefs-title" class="h2">{beliefs.title}</h2>
+      <p class="copy">{beliefs.intro}</p>
+    </div>
+    <ul class="beliefs__list">
+      {beliefs.items.map((item) => (
+        <li>
+          <h3>{item.title}</h3>
+          <p class="copy">{item.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .beliefs { background: var(--sand); }
+  .beliefs__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 440fr) minmax(0, 664fr);
+    gap: var(--split-gap);
+    padding-block: var(--section-pad-y);
+  }
+  .beliefs__head {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    align-self: start;
+  }
+  .beliefs__head .copy { max-width: 400px; }
+  .beliefs__list { border-bottom: var(--rule) solid var(--lichen); }
+  .beliefs__list li {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 30px 0;
+    border-top: var(--rule) solid var(--lichen);
+  }
+  .beliefs__list h3 {
+    font-size: var(--text-h3-md);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .beliefs__list .copy { max-width: 620px; }
+
+  @media (max-width: 1023px) {
+    .beliefs__inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  }
+  @media (max-width: 639px) {
+    .beliefs__list li { padding: 24px 0; }
+  }
+</style>

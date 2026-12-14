@@ -1,0 +1,98 @@
+---
+import { services, type ServiceIcon } from '../../data/home';
+import StrategyPlanning from '../../assets/icons/strategy-planning.svg';
+import ContentDevelopment from '../../assets/icons/content-development.svg';
+import DigitalAds from '../../assets/icons/digital-ads.svg';
+import Analytics from '../../assets/icons/analytics.svg';
+import Automation from '../../assets/icons/automation.svg';
+import WebDesignDev from '../../assets/icons/web-design-dev.svg';
+
+const icons: Record<ServiceIcon, typeof Analytics> = {
+  'strategy-planning': StrategyPlanning,
+  'content-development': ContentDevelopment,
+  'digital-ads': DigitalAds,
+  analytics: Analytics,
+  automation: Automation,
+  'web-design-dev': WebDesignDev,
+};
+---
+
+<section id="services" class="services wrap" aria-labelledby="services-title">
+  <div class="services__head">
+    <h2 id="services-title" class="h2">{services.title}</h2>
+    <p class="copy">{services.intro}</p>
+  </div>
+  <ul class="services__grid">
+    {services.items.map((item) => {
+      const Icon = icons[item.icon];
+      return (
+        <li>
+          <div class="services__title">
+            <Icon width={36} height={36} aria-hidden="true" />
+            <h3>{item.title}</h3>
+          </div>
+          <p>{item.body}</p>
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<style>
+  .services {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+    padding-block: var(--section-pad-y);
+  }
+  .services__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px 64px;
+  }
+  .services__head .copy { max-width: 500px; }
+
+  /* 1px gap over a lichen background draws the grid lines */
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--lichen);
+    border: var(--rule) solid var(--lichen);
+  }
+  .services__grid li {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 36px 36px 40px;
+    background: var(--bone);
+  }
+  .services__title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .services__title svg { flex: none; display: block; }
+  .services__title h3 {
+    font-size: var(--text-h3);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .services__grid p {
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--body);
+  }
+
+  @media (max-width: 1023px) {
+    .services__head { flex-direction: column; align-items: start; }
+    .services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 639px) {
+    .services { gap: 40px; }
+    .services__grid { grid-template-columns: minmax(0, 1fr); }
+    .services__grid li { padding: 28px 24px 32px; }
+  }
+</style>

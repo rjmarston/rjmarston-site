@@ -1,0 +1,49 @@
+---
+// The rjm mark, a 1px rule, then "Robert Marston". Links to the top of the page.
+import MarkLight from '../assets/mark/rjm-on-light.svg';
+import MarkDark from '../assets/mark/rjm-on-dark.svg';
+import { site } from '../data/site';
+
+interface Props {
+  /** light: forest letters, edged square. dark: bone letters, solid square. */
+  ground?: 'light' | 'dark';
+  size?: 'md' | 'sm';
+}
+
+const { ground = 'light', size = 'md' } = Astro.props;
+const Mark = ground === 'dark' ? MarkDark : MarkLight;
+const h = size === 'md' ? 30 : 24;
+const w = +(h * 1985 / 1130).toFixed(1);
+---
+
+<a class:list={['lockup', `lockup--${ground}`, `lockup--${size}`]} href="#top" aria-label={`${site.name}, home`}>
+  <Mark width={w} height={h} aria-hidden="true" role="presentation" aria-label={undefined} />
+  <span class="lockup__rule"></span>
+  <span class="lockup__name">{site.name}</span>
+</a>
+
+<style>
+  .lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--forest);
+  }
+  .lockup svg { flex: none; display: block; }
+  .lockup__rule { width: 1px; height: 26px; background: var(--lichen); }
+  .lockup__name {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .lockup--sm { gap: 11px; }
+  .lockup--sm .lockup__rule { height: 20px; }
+  .lockup--sm .lockup__name { font-size: 16px; }
+
+  .lockup--dark { color: var(--bone); }
+  .lockup--dark .lockup__rule { background: var(--line-dark); }
+</style>

@@ -1,0 +1,104 @@
+---
+import { doing } from '../../data/home';
+const { comparison } = doing;
+---
+
+<section class="doing wrap" aria-labelledby="doing-title">
+  <div class="doing__text">
+    <h2 id="doing-title" class="h2">{doing.title}</h2>
+    {doing.paragraphs.map((p) => <p class="copy">{p}</p>)}
+  </div>
+  <div class="doing__side">
+    <div class="compare" role="table" aria-label={comparison.label}>
+      <div class="compare__row compare__head" role="row">
+        <span class="compare__corner" role="columnheader"><span class="sr-only">Question</span></span>
+        <span class="label" role="columnheader">{comparison.columns[0]}</span>
+        <span class="label compare__me" role="columnheader">{comparison.columns[1]}</span>
+      </div>
+      {comparison.rows.map((row) => (
+        <div class="compare__row" role="row">
+          <span class="label compare__label" role="rowheader">{row.label}</span>
+          <span class="compare__them" role="cell">{row.them}</span>
+          <span class="compare__me" role="cell">{row.me}</span>
+        </div>
+      ))}
+    </div>
+    <p class="doing__closing">{doing.closing}</p>
+  </div>
+</section>
+
+<style>
+  .doing {
+    display: grid;
+    grid-template-columns: minmax(0, 440fr) minmax(0, 664fr);
+    gap: var(--split-gap);
+    padding-block: var(--section-pad-y);
+  }
+  .doing__text {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+  .doing__text .copy { max-width: 440px; }
+  .doing__side {
+    display: flex;
+    flex-direction: column;
+    gap: 52px;
+    padding-top: 10px;
+  }
+
+  .compare { border-bottom: var(--rule) solid var(--lichen); }
+  .compare__row {
+    display: grid;
+    grid-template-columns: 176px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    padding: 22px 0;
+    border-top: var(--rule) solid var(--lichen);
+    font-size: var(--text-body);
+    line-height: 1.5;
+  }
+  .compare__head {
+    padding: 0 0 16px;
+    border-top: 0;
+    border-bottom: var(--rule-strong) solid var(--forest);
+  }
+  .compare__head + .compare__row { border-top: 0; }
+  .compare__label { padding-top: 3px; }
+  .compare__them { color: var(--moss); }
+  .compare__me { color: var(--forest); }
+  [role='cell'].compare__me { font-weight: 500; }
+
+  .doing__closing {
+    font-size: var(--text-h3-lg);
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1023px) {
+    .doing { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+    .doing__text .copy { max-width: 620px; }
+    .doing__side { padding-top: 0; gap: 40px; }
+  }
+  /* Phone: the row question goes above its two answers */
+  @media (max-width: 639px) {
+    .compare__row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px 20px;
+      padding: 18px 0;
+      font-size: var(--text-small);
+    }
+    .compare__head { padding: 0 0 12px; }
+    .compare__corner { display: none; }
+    .compare__label { grid-column: 1 / -1; padding-top: 0; }
+  }
+</style>

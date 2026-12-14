@@ -1,0 +1,65 @@
+---
+import Lockup from '../Lockup.astro';
+import { site } from '../../data/site';
+---
+
+<header class="header wrap">
+  <Lockup />
+  <nav class="header__nav" aria-label="Main">
+    <ul>
+      {site.nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+    </ul>
+  </nav>
+  <a class="btn btn--dark btn--sm header__cta" href={site.bookingUrl}>{site.bookingLabel}</a>
+</header>
+
+<style>
+  .header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: 36px;
+    min-height: 88px;
+  }
+  .header__nav { justify-self: end; }
+  .header__nav ul { display: flex; gap: 36px; }
+  .header__nav a {
+    font-size: var(--text-small);
+    font-weight: 500;
+    color: var(--forest);
+    text-decoration: none;
+    white-space: nowrap;
+    text-underline-offset: 4px;
+  }
+  .header__nav a:hover { text-decoration: underline; }
+
+  /* Tablet and phone: lockup and button on one row, the section links on a ruled row below */
+  @media (max-width: 899px) {
+    .header {
+      grid-template-columns: 1fr auto;
+      grid-template-areas: 'lockup cta' 'nav nav';
+      column-gap: 16px;
+      min-height: 0;
+      padding-top: 16px;
+    }
+    .header > :global(.lockup) { grid-area: lockup; }
+    .header__cta { grid-area: cta; height: 40px; padding: 0 14px; font-size: var(--text-meta); }
+    .header__nav {
+      grid-area: nav;
+      justify-self: stretch;
+      margin-top: 16px;
+      border-top: var(--rule) solid var(--lichen);
+      border-bottom: var(--rule) solid var(--lichen);
+    }
+    .header__nav ul { gap: 28px; }
+    .header__nav a { display: block; padding: 12px 0; font-size: var(--text-meta); }
+  }
+
+  /* Smallest phones: shrink the lockup so the button still fits beside it */
+  @media (max-width: 400px) {
+    .header :global(.lockup) { gap: 10px; }
+    .header :global(.lockup svg) { width: 42px; height: 24px; }
+    .header :global(.lockup__rule) { height: 20px; }
+    .header :global(.lockup__name) { font-size: 16px; }
+  }
+</style>

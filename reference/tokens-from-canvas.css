@@ -1,0 +1,44 @@
+/* rjmarston.com design tokens
+   Palette shared with the In-House Labs family. Square corners everywhere. */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Funnel+Display:wght@500&display=swap");
+
+:root {
+  /* Light grounds */
+  --forest: #0A1711;        /* ink, dark sections, primary buttons */
+  --bone: #F3F0E8;          /* page background */
+  --card: #FBFAF6;          /* raised cards (offers) */
+  --sand: #EAE7DD;          /* alternate section band (What I believe) */
+  --lichen: #D6D6CA;        /* 1px rules, grid lines, borders */
+  --moss: #4F5A52;          /* muted labels */
+  --body: #34433A;          /* body copy on light */
+
+  /* Accent: used as a small square, never as a wash */
+  --chartreuse: #DDF45B;
+
+  /* Dark grounds */
+  --on-dark: #D2D9D3;       /* body copy on forest */
+  --on-dark-muted: #B7C2B9; /* labels on forest */
+  --panel: #13241B;         /* raised panels on forest, dark button hover */
+  --line-dark: #24382C;     /* 1px rules on forest */
+
+  /* Type */
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;     /* headings and body */
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;   /* small data labels only */
+  --font-display: "Funnel Display", sans-serif;            /* the rjm mark and the "Robert Marston" lockup name, weight 500 only */
+
+  /* Scale as used on the homepage board (desktop, 1440 frame) */
+  --text-h1: 72px;   /* 600, line-height 1.0, letter-spacing -0.035em */
+  --text-h2: 34px;   /* 600, line-height 1.1, letter-spacing -0.025em (section heads run larger on some sections) */
+  --text-h3: 24px;   /* 600, line-height 1.2, letter-spacing -0.015em */
+  --text-lead: 20px; /* line-height 1.6 */
+  --text-body: 16px; /* line-height 1.6 */
+  --text-label: 13px;/* mono */
+
+  /* Layout */
+  --page-max: 1440px;
+  --gutter: 112px;          /* desktop side padding */
+  --section-pad-y: 120px;
+  --radius: 0;              /* no rounded corners anywhere */
+  --rule: 1px;
+}

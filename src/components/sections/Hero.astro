@@ -1,0 +1,121 @@
+---
+import { hero } from '../../data/home';
+import { site } from '../../data/site';
+---
+
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero__text">
+    <h1 id="hero-title" class="hero__title">{hero.title}</h1>
+    <p class="hero__intro">{hero.intro}</p>
+    <div class="hero__actions">
+      <a class="btn btn--dark" href={site.bookingUrl}>{site.bookingLabel}</a>
+      <a class="btn btn--outline" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+    </div>
+    <div class="hero__status">
+      <span class="hero__availability"><span class="hero__dot" aria-hidden="true"></span>{hero.availability}</span>
+      <span class="hero__divider" aria-hidden="true"></span>
+      <span class="label hero__time"><time id="local-time"></time> {site.timeZoneLabel}</span>
+    </div>
+  </div>
+  <figure class="hero__portrait">
+    <div class="hero__frame"><span class="label">{hero.portrait.placeholder}</span></div>
+    <figcaption class="label">{hero.portrait.caption}</figcaption>
+  </figure>
+</section>
+
+<script define:vars={{ timeZone: site.timeZone }}>
+  // Robert's local time
+  const el = document.getElementById('local-time');
+  if (el) {
+    try {
+      el.textContent = new Date().toLocaleTimeString('en-US', { timeZone, hour: 'numeric', minute: '2-digit' });
+    } catch {}
+  }
+</script>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
+    gap: clamp(48px, 6.67vw, 96px);
+    align-items: end;
+    padding-top: clamp(48px, 5.26vw + 28.3px, 104px);
+    padding-bottom: var(--section-pad-y);
+  }
+  .hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    padding-bottom: 8px;
+  }
+  .hero__title {
+    /* 671px at 72px, as on the canvas; may run into the column gap like the original */
+    width: 9.32em;
+    max-width: calc(100vw - 2 * var(--gutter));
+    font-size: var(--text-display);
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+  .hero__intro {
+    max-width: 620px;
+    font-size: var(--text-lead);
+    line-height: 1.6;
+    color: var(--body);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 4px;
+  }
+  .hero__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+    padding-top: 12px;
+    font-size: var(--text-meta);
+  }
+  .hero__availability {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--forest);
+  }
+  .hero__dot {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    background: var(--chartreuse);
+    border: var(--rule-strong) solid var(--forest);
+  }
+  .hero__divider { width: 1px; height: 16px; background: var(--lichen); }
+
+  .hero__portrait {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hero__frame {
+    aspect-ratio: 4 / 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sand);
+    border: var(--rule) solid var(--lichen);
+  }
+
+  @media (max-width: 1023px) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .hero__portrait { max-width: 480px; }
+  }
+  @media (max-width: 719px) {
+    .hero__text { gap: 28px; }
+    .hero__actions .btn { flex: 1 1 auto; }
+  }
+  @media (max-width: 479px) {
+    .hero__divider { display: none; }
+    .hero__status { flex-direction: column; align-items: flex-start; }
+  }
+</style>
