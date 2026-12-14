@@ -11,12 +11,14 @@ interface Props {
 }
 
 const { ground = 'light', size = 'md' } = Astro.props;
+// On the homepage, jump to the top; anywhere else, go home.
+const href = Astro.url.pathname === '/' ? '#top' : '/';
 const Mark = ground === 'dark' ? MarkDark : MarkLight;
 const h = size === 'md' ? 30 : 24;
 const w = +(h * 1985 / 1130).toFixed(1);
 ---
 
-<a class:list={['lockup', `lockup--${ground}`, `lockup--${size}`]} href="#top" aria-label={`${site.name}, home`}>
+<a class:list={['lockup', `lockup--${ground}`, `lockup--${size}`]} href={href} aria-label={`${site.name}, home`}>
   <Mark width={w} height={h} aria-hidden="true" role="presentation" aria-label={undefined} />
   <span class="lockup__rule"></span>
   <span class="lockup__name">{site.name}</span>

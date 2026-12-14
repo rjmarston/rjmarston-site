@@ -10,10 +10,13 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  /** Keep this page out of search results (the 404 page). */
+  noindex?: boolean;
 }
 
 const {
   title = 'Robert Marston, fractional marketing director',
+  noindex = false,
   description = 'Robert Marston is a fractional marketing director for B2B service businesses. He builds the plan, then runs the marketing.',
 } = Astro.props;
 
@@ -27,7 +30,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
   </head>
   <body id="top">
     <slot />

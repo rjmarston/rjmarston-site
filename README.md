@@ -25,6 +25,7 @@ npm run build    # outputs to dist/
 | Page head and self-hosted fonts | `src/layouts/Base.astro` |
 | Mark, service icons, funnel animation (SVG) | `src/assets/` |
 | Homepage | `src/pages/index.astro` |
+| Page-not-found page and its copy | `src/pages/404.astro`, `src/data/notFound.ts` |
 | Canvas exports and boards (read-only reference) | `reference/` |
 
 Open copy items are marked `TODO(Robert)` in the data files.

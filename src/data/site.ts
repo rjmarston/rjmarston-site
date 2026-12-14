@@ -5,7 +5,7 @@ export const site = {
   email: 'robert@rjmarston.com',
 
   // TODO(Robert): real booking link. Every "Book an intro call" button uses this.
-  bookingUrl: '#contact',
+  bookingUrl: '/#contact',
 
   // TODO(Robert): real LinkedIn profile URL.
   linkedinUrl: '#linkedin',
@@ -17,9 +17,9 @@ export const site = {
   bookingLabel: 'Book an intro call',
 
   nav: [
-    { label: 'Services', href: '#services' },
-    { label: 'Ways to work', href: '#offers' },
+    { label: 'Services', href: '/#services' },
+    { label: 'Ways to work', href: '/#offers' },
     // No About page yet, so this jumps to "What I believe".
-    { label: 'About', href: '#beliefs' },
+    { label: 'About', href: '/#beliefs' },
   ],
 } as const;
